@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivio Riassunti Libri</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Archivio Riassunti Libri</h1>
+            <button class="add-book-btn" id="addBookBtn">
+                <i class="fas fa-plus"></i>
+            </button>
+        </header>
+        
+        <main class="books-grid" id="booksGrid">
+            <!-- I libri verranno caricati dinamicamente qui -->
+        </main>
+    </div>
+
+    <!-- Modal per aggiungere/modificare libri -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Aggiungi Nuovo Libro</h2>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="bookForm">
+                <div class="form-group">
+                    <label for="bookTitle">Titolo del Libro *</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Autore *</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookYear">Anno di Pubblicazione *</label>
+                    <input type="number" id="bookYear" min="1000" max="2024" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookCover">URL Copertina</label>
+                    <input type="url" id="bookCover" placeholder="https://esempio.com/copertina.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="bookSummary">Riassunto (max 6000 caratteri) *</label>
+                    <textarea id="bookSummary" rows="12" maxlength="6000" required></textarea>
+                    <div class="char-counter">
+                        <span id="charCount">0</span>/6000 caratteri
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Annulla</button>
+                    <button type="submit" class="btn-primary">Salva Libro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal per visualizzare il riassunto completo -->
+    <div class="modal" id="summaryModal">
+        <div class="modal-content summary-modal">
+            <div class="modal-header">
+                <h2 id="summaryTitle"></h2>
+                <button class="close-btn" id="closeSummaryModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="summary-content">
+                <div class="book-info">
+                    <img id="summaryCover" src="" alt="Copertina del libro">
+                    <div class="book-details">
+                        <p><strong>Autore:</strong> <span id="summaryAuthor"></span></p>
+                        <p><strong>Anno:</strong> <span id="summaryYear"></span></p>
+                    </div>
+                </div>
+                <div class="summary-text">
+                    <h3>Riassunto</h3>
+                    <p id="summaryText"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
